@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>birdzz — for you & your lovebird</title>
+  <meta name="description" content="birdzz is a private little app for two: This or That cards to send each other, one drawing board you both share, and widgets that keep you on each other's home screen.">
+  <meta name="theme-color" content="#F0509A">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="birdzz — for you & your lovebird">
+  <meta property="og:description" content="This or That cards, one shared drawing board and home screen widgets. Just the two of you.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+  <!-- Icon sprite: the two wings from the birdzz app icon -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="wl" d="M309.76 380.303L308.605 380.378C286.63 381.739 268.807 399.646 260.953 428.308L260.851 428.747C250.523 470.199 264.55 510.775 299.518 543.434C290.561 544.873 283.212 548.453 277.58 554.219L276.101 555.906C258.247 579.598 271.877 619.407 288.627 639.159C305.717 659.971 331.465 674.687 365.404 683.058C364.806 683.725 364.242 684.432 363.717 685.103C352.954 698.707 350.567 715.398 357.046 732.091C366.185 756.037 395.681 771.918 435.924 774.453C459.501 775.939 482.793 772.51 501.494 764.823L501.799 764.693C546.816 747.981 580.974 712.852 595.618 668.259C609.903 624.681 603.457 577.423 577.929 538.608L577.28 537.714C554.349 507.149 504.425 478.667 465.247 462.177C432.748 447.442 391.839 427.801 363.508 406.392L362.263 405.535C359.372 403.72 356.315 401.599 353.12 399.32C341.218 390.965 327.715 381.508 310.945 380.34Z"/>
+      <path id="wr" d="M983.1 334.045L984.505 334.226C1011.24 337.579 1031.63 360.824 1039.02 396.438L1039.11 396.982C1048.54 448.409 1028.28 496.892 983.055 534.092C993.885 536.539 1002.59 541.477 1009.02 548.954L1010.7 551.129C1030.68 581.442 1010.97 629.018 988.991 651.854C966.514 675.959 933.931 691.954 891.832 699.566C892.512 700.427 893.146 701.333 893.735 702.194C905.835 719.639 907.466 740.21 898.267 760.101C885.261 788.647 848.01 805.774 798.66 805.774C769.748 805.774 741.561 799.793 719.31 788.964L718.948 788.783C665.247 764.904 626.229 719.367 611.773 663.771C597.68 609.443 609.19 552.216 643.359 506.769L644.22 505.727C674.582 470.159 737.754 439.211 786.878 422.084C827.708 406.588 879.188 385.745 915.442 361.775L917.028 360.824C920.699 358.83 924.596 356.474 928.674 353.937C943.856 344.648 961.076 334.136 981.65 334Z"/>
+    </defs>
+    <symbol id="mark" viewBox="100 30 1080 1080"><rect x="100" y="30" width="1080" height="1080" rx="240" fill="#F0509A"/><use href="#wl" fill="#fff"/><use href="#wr" fill="#fff"/></symbol>
+    <symbol id="wings" viewBox="230 310 840 520"><use href="#wl" fill="currentColor"/><use href="#wr" fill="currentColor"/></symbol>
+    <symbol id="wing-l" viewBox="250 372 365 412"><use href="#wl" fill="currentColor"/></symbol>
+    <symbol id="wing-r" viewBox="600 326 452 488"><use href="#wr" fill="currentColor"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21s-7.5-4.6-9.5-9.2C1 8.4 3.3 5 6.8 5c2 0 3.6 1.1 5.2 3 1.6-1.9 3.2-3 5.2-3 3.5 0 5.8 3.4 4.3 6.8C19.5 16.4 12 21 12 21z"/></symbol>
+  </svg>
+
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="birdzz home">
+        <svg class="mark" aria-hidden="true"><use href="#mark"/></svg><b>birdzz</b>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Main">
+        <a href="#play">Try a card</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="nav-cta">
+        <!-- Replace href with your App Store link -->
+        <a class="btn btn--pink btn--sm" href="#get">Get the app</a>
+        <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-head">
+        <div class="hero-wing hero-wing--l" aria-hidden="true"><svg viewBox="250 372 365 412"><use href="#wl" fill="currentColor"/></svg></div>
+        <div class="hero-wing hero-wing--r" aria-hidden="true"><svg viewBox="600 326 452 488"><use href="#wr" fill="currentColor"/></svg></div>
+
+        <span class="pill reveal"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg>A tiny app for two</span>
+        <h1 class="reveal">For you &amp; your <em class="lovebird">lovebird</em></h1>
+        <p class="hero-sub reveal">Send This or That cards, doodle on one shared board and live on each other's home screen. No feeds, no followers. Just the two of you.</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn--pink" href="#get">Get birdzz <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a class="btn btn--light" href="#play">Play a card first</a>
+        </div>
+      </div>
+
+      <div class="stage reveal">
+        <div class="stage-bg"><svg class="big-mark" viewBox="230 310 840 520" aria-hidden="true"><use href="#wl" fill="currentColor"/><use href="#wr" fill="currentColor"/></svg></div>
+        <img class="ph-l" src="assets/mockup-board.webp" width="692" height="754" alt="birdzz shared drawing board with a pink smiling heart doodle">
+        <img class="ph-c" src="assets/mockup-cards.webp" width="561" height="800" alt="birdzz This or That card asking: forehead kisses or neck kisses?">
+        <img class="ph-r" src="assets/mockup-widget.webp" width="712" height="815" alt="birdzz home screen widget showing both partners' latest drawings">
+        <div class="sticker sticker--a" aria-hidden="true">Sami sent you a card<small>just now</small></div>
+        <div class="sticker sticker--b" aria-hidden="true">New doodle on your board<small>tap to see</small></div>
+        <div class="sticker sticker--c" aria-hidden="true"><svg><use href="#heart"/></svg>It's a match!</div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>This or That <svg><use href="#wings"/></svg> Our board <svg><use href="#wings"/></svg> Home screen widgets <svg><use href="#wings"/></svg> Just the two of you <svg><use href="#wings"/></svg></span>
+        <span>This or That <svg><use href="#wings"/></svg> Our board <svg><use href="#wings"/></svg> Home screen widgets <svg><use href="#wings"/></svg> Just the two of you <svg><use href="#wings"/></svg></span>
+      </div>
+    </div>
+
+    <!-- TRY A CARD -->
+    <section class="section" id="play">
+      <div class="wrap play">
+        <div class="play-copy reveal">
+          <span class="eyebrow">Try it right here</span>
+          <h2>Pick one. <em>Send it.</em> See what they chose.</h2>
+          <p>Every shuffle brings a new question about the little things you both love. Tap your side and see if your lovebird agrees.</p>
+          <p class="demo-note">This demo picks a pretend answer. In the app, it's your real person on the other side.</p>
+        </div>
+
+        <div class="reveal" id="game" style="position:relative">
+          <div class="deck">
+            <div class="qcard" aria-live="polite">
+              <div class="qcard-top"><span>THIS OR THAT</span><span data-no>NO. 01</span></div>
+              <div class="qcard-q">Forehead kisses or neck kisses?</div>
+              <div class="qcard-foot"><b>birdzz</b><span>for your lovebird</span></div>
+            </div>
+          </div>
+          <div class="choices">
+            <button class="choice" type="button">Forehead kisses</button>
+            <span>or</span>
+            <button class="choice" type="button">Neck kisses</button>
+          </div>
+          <div class="play-result" aria-live="polite"></div>
+          <div class="play-actions">
+            <button class="btn btn--light btn--sm" type="button" data-shuffle>Shuffle
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features" style="padding-top:0">
+      <div class="wrap">
+        <div class="head reveal">
+          <span class="eyebrow">Everything for two</span>
+          <h2>Three little ways to <em>stay close</em></h2>
+          <p>Cards, a shared board and home screen widgets, all in one small app built for the person worth keeping close.</p>
+        </div>
+
+        <div class="bento">
+          <article class="tile tile--cards reveal">
+            <div class="tile-text">
+              <span class="num">01 · Cards</span>
+              <h3>Discover the little things you both love</h3>
+              <p>Shuffle through This or That cards, pick your side and send it straight to your partner. Then see what they chose.</p>
+              <ul>
+                <li><svg aria-hidden="true"><use href="#tick"/></svg>Shuffle until a question feels right</li>
+                <li><svg aria-hidden="true"><use href="#tick"/></svg>Send it in one tap</li>
+                <li><svg aria-hidden="true"><use href="#tick"/></svg>Unread, Inbox and Sent keep every answer</li>
+              </ul>
+            </div>
+            <img src="assets/mockup-cards.webp" width="561" height="800" loading="lazy" alt="birdzz Cards screen with Unread, Inbox and Sent tabs">
+          </article>
+
+          <article class="tile tile--widget reveal">
+            <span class="num">03 · Widgets</span>
+            <h3>Live on each other's home screen</h3>
+            <p>Add a birdzz widget and the newest drawings and pictures from both of you show up on your home screen, each with the day it landed.</p>
+            <img src="assets/mockup-widget.webp" width="712" height="815" loading="lazy" alt="birdzz widget showing both partners' latest pictures, dated Nov 6">
+          </article>
+
+          <article class="tile tile--board on-dark reveal">
+            <div>
+              <span class="num">02 · Our board</span>
+              <h3>Draw on the same board, from anywhere</h3>
+              <p>You and your partner share one drawing board. Doodle a heart, undo the wobbly line, save it, and it's already waiting for them.</p>
+              <ul>
+                <li><svg aria-hidden="true"><use href="#tick"/></svg>Brush, eraser, undo and redo</li>
+                <li><svg aria-hidden="true"><use href="#tick"/></svg>One board, shared by the two of you</li>
+                <li><svg aria-hidden="true"><use href="#tick"/></svg>Save it and they see it right away</li>
+              </ul>
+            </div>
+            <div class="doodle" id="doodle">
+              <div class="doodle-board">
+                <canvas aria-label="Practice drawing board. Draw with your mouse or finger."></canvas>
+                <div class="doodle-hint"><div><svg aria-hidden="true"><use href="#heart"/></svg>Go on, draw something sweet</div></div>
+              </div>
+              <div class="doodle-tools">
+                <div class="swatches" role="group" aria-label="Pen colour">
+                  <button class="swatch" type="button" style="--c:#FFF4EA" data-color="#FFF4EA" aria-pressed="true" aria-label="Cream"></button>
+                  <button class="swatch" type="button" style="--c:#F0509A" data-color="#F0509A" aria-pressed="false" aria-label="Pink"></button>
+                  <button class="swatch" type="button" style="--c:#FFD978" data-color="#FFD978" aria-pressed="false" aria-label="Yellow"></button>
+                  <button class="swatch" type="button" style="--c:#A9B6F7" data-color="#A9B6F7" aria-pressed="false" aria-label="Lilac"></button>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button class="btn btn--sm" type="button" data-undo>Undo</button>
+                  <button class="btn btn--sm" type="button" data-clear>Clear</button>
+                  <button class="btn btn--sm" type="button" data-save style="--bg:var(--pink);border-color:var(--pink)">Save board</button>
+                </div>
+              </div>
+              <p class="doodle-sent" aria-live="polite"></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how" style="padding-top:0">
+      <div class="wrap">
+        <div class="head reveal">
+          <span class="eyebrow">How it works</span>
+          <h2>Two birds, <em>one little nest</em></h2>
+        </div>
+        <div class="steps">
+          <div class="step reveal"><b>1</b><h3>Get birdzz</h3><p>Download the app and set up your profile in under a minute.</p></div>
+          <div class="step reveal"><b>2</b><h3>Invite your person</h3><p>Send your invite and pair up. Your space only ever holds the two of you.</p></div>
+          <div class="step reveal"><b>3</b><h3>Stay close</h3><p>Trade cards, fill your board with doodles and add the widget to your home screen.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CARD WALL -->
+    <section aria-label="More This or That cards" style="padding-bottom:clamp(80px,10vw,130px)">
+      <div class="wall">
+        <div class="wall-track">
+          <div class="mini" style="--c:#A9B6F7"><span>THIS OR THAT · 02</span><p>Sunrise walk or midnight drive?</p><b>birdzz</b></div>
+          <div class="mini" style="--c:#FF9CC8"><span>THIS OR THAT · 03</span><p>Breakfast in bed or dinner out?</p><b>birdzz</b></div>
+          <div class="mini" style="--c:#FFD978"><span>THIS OR THAT · 04</span><p>Love letter or voice note?</p><b>birdzz</b></div>
+          <div class="mini" style="--c:#A6E6CC"><span>THIS OR THAT · 05</span><p>Beach trip or cabin weekend?</p><b>birdzz</b></div>
+          <div class="mini" style="--c:#FFB59A"><span>THIS OR THAT · 06</span><p>Movie night or game night?</p><b>birdzz</b></div>
+          <div class="mini" style="--c:#FFFAF5"><span>THIS OR THAT · 07</span><p>Slow dance or road trip?</p><b>birdzz</b></div>
+          <div class="mini" style="--c:#A9B6F7" aria-hidden="true"><span>THIS OR THAT · 02</span><p>Sunrise walk or midnight drive?</p><b>birdzz</b></div>
+          <div class="mini" style="--c:#FF9CC8" aria-hidden="true"><span>THIS OR THAT · 03</span><p>Breakfast in bed or dinner out?</p><b>birdzz</b></div>
+          <div class="mini" style="--c:#FFD978" aria-hidden="true"><span>THIS OR THAT · 04</span><p>Love letter or voice note?</p><b>birdzz</b></div>
+          <div class="mini" style="--c:#A6E6CC" aria-hidden="true"><span>THIS OR THAT · 05</span><p>Beach trip or cabin weekend?</p><b>birdzz</b></div>
+          <div class="mini" style="--c:#FFB59A" aria-hidden="true"><span>THIS OR THAT · 06</span><p>Movie night or game night?</p><b>birdzz</b></div>
+          <div class="mini" style="--c:#FFFAF5" aria-hidden="true"><span>THIS OR THAT · 07</span><p>Slow dance or road trip?</p><b>birdzz</b></div>
+        </div>
+        <div class="wall-track wall-track--rev" aria-hidden="true">
+          <div class="mini" style="--c:#FFD978"><span>THIS OR THAT · 08</span><p>Spoon or be spooned?</p><b>birdzz</b></div>
+          <div class="mini" style="--c:#FFFAF5"><span>THIS OR THAT · 09</span><p>Matching hoodies or matching rings?</p><b>birdzz</b></div>
+          <div class="mini" style="--c:#A9B6F7"><span>THIS OR THAT · 10</span><p>Cook together or order in?</p><b>birdzz</b></div>
+          <div class="mini" style="--c:#FF9CC8"><span>THIS OR THAT · 11</span><p>Morning texts or goodnight calls?</p><b>birdzz</b></div>
+          <div class="mini" style="--c:#A6E6CC"><span>THIS OR THAT · 12</span><p>Surprise date or planned date?</p><b>birdzz</b></div>
+          <div class="mini" style="--c:#FFB59A"><span>THIS OR THAT · 01</span><p>Forehead kisses or neck kisses?</p><b>birdzz</b></div>
+          <div class="mini" style="--c:#FFD978"><span>THIS OR THAT · 08</span><p>Spoon or be spooned?</p><b>birdzz</b></div>
+          <div class="mini" style="--c:#FFFAF5"><span>THIS OR THAT · 09</span><p>Matching hoodies or matching rings?</p><b>birdzz</b></div>
+          <div class="mini" style="--c:#A9B6F7"><span>THIS OR THAT · 10</span><p>Cook together or order in?</p><b>birdzz</b></div>
+          <div class="mini" style="--c:#FF9CC8"><span>THIS OR THAT · 11</span><p>Morning texts or goodnight calls?</p><b>birdzz</b></div>
+          <div class="mini" style="--c:#A6E6CC"><span>THIS OR THAT · 12</span><p>Surprise date or planned date?</p><b>birdzz</b></div>
+          <div class="mini" style="--c:#FFB59A"><span>THIS OR THAT · 01</span><p>Forehead kisses or neck kisses?</p><b>birdzz</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROMISE -->
+    <section class="promise on-dark" aria-labelledby="promise-title">
+      <svg class="ghost-wing" viewBox="600 326 452 488" aria-hidden="true"><use href="#wr" fill="currentColor"/></svg>
+      <div class="wrap">
+        <div class="head reveal">
+          <span class="eyebrow">Our promise</span>
+          <h2 id="promise-title">Your nest is <em>yours</em></h2>
+          <p>birdzz is built around one rule: what you share is for your person, not for us and not for anyone else.</p>
+        </div>
+        <div class="promise-grid">
+          <div class="promise-item reveal">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+            <h3>Private by design</h3>
+            <p>No ads, no data brokers, no tracking you across other apps. We never sell your data.</p>
+          </div>
+          <div class="promise-item reveal">
+            <div class="ic"><svg aria-hidden="true"><use href="#heart"/></svg></div>
+            <h3>Just the two of you</h3>
+            <p>No feeds, no followers, no strangers. One space, two people, paired by invite.</p>
+          </div>
+          <div class="promise-item reveal">
+            <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></div>
+            <h3>Yours to delete</h3>
+            <p>Delete your account and everything in it right from the app, whenever you want.</p>
+          </div>
+        </div>
+        <div class="promise-links reveal">
+          <a class="btn btn--ghost btn--sm" href="privacy.html">Read our Privacy Policy</a>
+          <a class="btn btn--ghost btn--sm" href="terms.html">Read our Terms of Use</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <div class="head reveal">
+          <span class="eyebrow">Questions</span>
+          <h2>Good to <em>know</em></h2>
+        </div>
+        <div class="faq reveal">
+          <details>
+            <summary>Do we both need birdzz?<i aria-hidden="true"></i></summary>
+            <p>Yes. birdzz is a space for two, so you and your partner each download the app and pair up with an invite. Once you're paired, everything you share lands with them.</p>
+          </details>
+          <details>
+            <summary>Who can see what I share?<i aria-hidden="true"></i></summary>
+            <p>Only the person you're paired with. There are no public profiles, feeds or followers. Keep in mind that widgets show on your home screen, so anyone looking at your phone can see them too.</p>
+          </details>
+          <details>
+            <summary>Can I unpair or change partners?<i aria-hidden="true"></i></summary>
+            <p>Yes, you can unpair at any time from the app. Your shared space closes when you do, so save anything you want to keep first.</p>
+          </details>
+          <details>
+            <summary>How do I delete my account?<i aria-hidden="true"></i></summary>
+            <p>Open the app, go to your profile settings and choose Delete account. That removes your account and the content you created. You can also email <a href="mailto:support@trybirdzz.app">support@trybirdzz.app</a> and we'll do it for you.</p>
+          </details>
+          <details>
+            <summary>Does birdzz show ads or sell my data?<i aria-hidden="true"></i></summary>
+            <p>No and no. We don't run ads, we don't sell personal information, and we don't track you across other companies' apps or websites. The <a href="privacy.html">Privacy Policy</a> has the details.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact" style="padding-top:0">
+      <div class="wrap">
+        <div class="head reveal">
+          <span class="eyebrow">Say hi</span>
+          <h2>We'd love to <em>hear from you</em></h2>
+          <p>Questions, feedback or a bug that needs squashing? Write to us and a real human will get back to you.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-card reveal" id="support">
+            <span class="label">Support</span>
+            <a class="mail" href="mailto:support@trybirdzz.app">support@trybirdzz.app</a>
+            <span class="note">Bugs, pairing, widgets, subscriptions, deleting your data</span>
+            <div class="card-actions">
+              <a class="btn btn--sm" href="mailto:support@trybirdzz.app">Email support</a>
+              <button class="btn btn--light btn--sm copy" type="button" data-copy="support@trybirdzz.app">Copy email</button>
+            </div>
+          </div>
+          <div class="contact-card reveal" id="general">
+            <span class="label">Everything else</span>
+            <a class="mail" href="mailto:contact@trybirdzz.app">contact@trybirdzz.app</a>
+            <span class="note">Press, partnerships and big ideas</span>
+            <div class="card-actions">
+              <a class="btn btn--pink btn--sm" href="mailto:contact@trybirdzz.app">Say hello</a>
+              <button class="btn btn--light btn--sm copy" type="button" data-copy="contact@trybirdzz.app">Copy email</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="cta" id="get" style="padding-top:0">
+      <div class="wrap">
+        <div class="cta-box reveal">
+          <img class="cta-icon" src="assets/favicon.svg" width="120" height="120" alt="">
+          <h2>Make a little nest for two</h2>
+          <p>Download birdzz and invite your lovebird.</p>
+          <div class="store-btns">
+            <!-- Replace href with your App Store link -->
+            <a class="btn store-btn" href="#">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>
+              <span><small>Download on the</small><strong>App Store</strong></span>
+            </a>
+            <!-- Replace href with your Google Play link -->
+            <a class="btn store-btn" href="#">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 7 3.5z" transform="translate(-2 0)"/></svg>
+              <span><small>Get it on</small><strong>Google Play</strong></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><b>birdzz</b></a>
+          <p class="footer-tag">A little space for you and your person. Made with love for lovebirds.</p>
+          <div class="footer-legal-btns">
+            <a class="btn btn--sm" href="privacy.html">Privacy Policy</a>
+            <a class="btn btn--sm" href="terms.html">Terms of Use</a>
+          </div>
+        </div>
+        <div>
+          <h4>App</h4>
+          <ul>
+            <li><a href="#play">Try a card</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#get">Download</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Help</h4>
+          <ul>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#support">Support</a></li>
+            <li><a href="#general">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="privacy.html">Privacy Policy</a></li>
+            <li><a href="terms.html">Terms of Use</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 birdzz. All rights reserved.</span>
+        <span>Made for two.</span>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">birdzz</div>
+  </footer>
+
+  <script src="site.js?v=4"></script>
+</body>
+</html>
